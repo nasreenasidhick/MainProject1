@@ -1,4 +1,5 @@
 from django.shortcuts import render,redirect
+from django.utils.decorators import method_decorator
 from django.views import View
 from shop.models import Category,Product
 from shop.forms import SignupForm, LoginForm
@@ -77,9 +78,12 @@ class Userlogoutview(View):
     def get(self, request):
         logout(request)
         return render(request, 'userlogout.html')
+from django.contrib.auth.decorators import login_required
 
 from shop.forms import CategoryForm,ProductForm,StockForm
-
+from shop.decorators import admin_required
+@method_decorator(admin_required, name='dispatch')
+@method_decorator(login_required,name='dispatch')
 class AddcategoryView(View):
     def post(self, request):
         form_instance = CategoryForm(request.POST, request.FILES)
